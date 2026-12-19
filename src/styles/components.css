@@ -1,0 +1,494 @@
+
+/* =================================
+   FIXMYCITY - CORPORATE COMPONENTS
+   White + Forest Green
+================================= */
+
+/* COMPLAINT CARDS */
+
+.issue-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #ffffff;
+  border: 1px solid #e4e9df;
+  padding: 18px;
+  border-radius: 12px;
+  transition: 0.2s ease;
+}
+
+
+/* PREMIUM COMPLAINT CARDS */
+
+.issue-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e5eadf;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(30, 55, 35, 0.035);
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.issue-card:hover {
+  transform: translateY(-3px);
+  border-color: #b7c99d;
+  box-shadow: 0 9px 24px rgba(30, 55, 35, 0.08);
+}
+
+.issue-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #edf4e7;
+  color: #416b39;
+  border: 1px solid #e1ebd8;
+  border-radius: 13px;
+  font-size: 25px;
+}
+
+.issue-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.issue-category {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 500;
+  color: #788a70;
+  letter-spacing: 0.15px;
+}
+
+.issue-details h3 {
+  margin: 7px 0 5px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #263b2b;
+  line-height: 1.4;
+}
+
+.issue-details p {
+  margin: 0;
+  color: #778274;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* MOBILE CARD SUPPORT */
+
+@media (max-width: 600px) {
+  .issue-card {
+    gap: 12px;
+    padding: 15px;
+  }
+
+  .issue-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 21px;
+  }
+
+  .issue-details h3 {
+    font-size: 14px;
+  }
+}
+
+
+.issue-category {
+  font-size: 11px;
+  color: #788a70;
+}
+
+.issue-details h3 {
+  margin: 5px 0;
+  font-size: 14px;
+  color: #26372b;
+}
+
+.issue-details p {
+  margin: 0;
+  color: #788474;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* STATUS BADGES */
+
+.status-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 7px 11px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.status-badge.pending {
+  background: #fff2dc;
+  color: #9b6a22;
+}
+
+.status-badge.in-progress {
+  background: #e9f0f8;
+  color: #4d6d9c;
+}
+
+.status-badge.resolved {
+  background: #e6f2e3;
+  color: #4e8045;
+}
+
+/* AUTHORITY COMPLAINT REGISTER */
+
+.authority-item {
+  background: #ffffff;
+  border: 1px solid #e4e9df;
+  border-radius: 13px;
+  padding: 14px;
+  box-shadow: 0 4px 14px rgba(35, 55, 39, 0.035);
+}
+
+.authority-item .issue-card {
+  border: 0;
+  padding: 8px;
+  box-shadow: none;
+}
+
+.authority-item > label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #52634f;
+  margin: 12px 8px 7px;
+}
+
+.authority-item select {
+  margin: 0 8px 8px;
+  width: min(100% - 16px, 230px);
+  padding: 11px;
+  border: 1px solid #dfe6d8;
+  background: #f8faf6;
+  border-radius: 8px;
+  color: #354437;
+  outline: none;
+}
+
+.authority-item select:focus {
+  border-color: #78985c;
+}
+
+/* LOCATION INFORMATION */
+
+.authority-location {
+  margin: 12px 8px;
+  padding: 17px;
+  background: #f4f7f1;
+  border: 1px solid #e0e8d8;
+  border-radius: 10px;
+}
+
+.authority-location strong {
+  display: block;
+  color: #334b35;
+  font-size: 13px;
+  margin-bottom: 9px;
+}
+
+.authority-location p {
+  color: #647261;
+  font-size: 12px;
+  margin: 7px 0;
+  overflow-wrap: anywhere;
+}
+
+.authority-location a {
+  display: inline-block;
+  color: #496d37;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 8px;
+  text-decoration: none;
+}
+
+.authority-location a:hover {
+  text-decoration: underline;
+}
+
+/* TRACKING ID */
+
+.tracking-id {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 16px;
+  margin: 12px 0;
+  background: #f1f6eb;
+  border: 1px solid #dce8cf;
+  border-radius: 10px;
+}
+
+.tracking-id span {
+  color: #788474;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.tracking-id strong {
+  color: #315c36;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+.citizen-issue {
+  width: 100%;
+}
+
+.citizen-issue .tracking-id {
+  margin-top: 0;
+}
+
+/* STATUS TIMELINE */
+
+.status-timeline {
+  background: #ffffff;
+  border: 1px solid #e4e9df;
+  border-radius: 12px;
+  padding: 18px;
+  margin: 12px 0;
+}
+
+.status-timeline h4 {
+  margin: 0 0 18px;
+  color: #26372b;
+  font-size: 14px;
+}
+
+.timeline-steps {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.timeline-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  flex: 1;
+  text-align: center;
+  font-size: 12px;
+  color: #92998e;
+}
+
+.timeline-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #d9ded3;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+.timeline-dot.completed {
+  background: #dcebc2;
+  border-color: #a8c875;
+  color: #314b26;
+}
+
+.timeline-dot.active {
+  box-shadow: 0 0 0 4px rgba(183, 218, 103, 0.2);
+}
+
+.step-completed {
+  color: #354b32;
+  font-weight: 600;
+}
+
+/* ANALYTICS */
+
+.analytics-section {
+  margin: 30px 0;
+  width: 100%;
+}
+
+.analytics-heading {
+  margin-bottom: 22px;
+}
+
+.analytics-heading > span {
+  color: #64834e;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.analytics-heading h2 {
+  color: #26372b;
+  margin: 8px 0;
+  font-size: 25px;
+}
+
+.analytics-heading p,
+.analytics-footnote {
+  color: #788474;
+  font-size: 13px;
+}
+
+.analytics-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.analytics-card {
+  background: #ffffff;
+  border: 1px solid #e4e9df;
+  border-radius: 13px;
+  padding: 22px;
+  box-shadow: 0 4px 15px rgba(35, 55, 39, 0.035);
+}
+
+.analytics-card span {
+  display: block;
+  color: #778474;
+  font-size: 12px;
+}
+
+.analytics-card strong {
+  display: block;
+  color: #23452d;
+  font-size: 30px;
+  margin-top: 12px;
+}
+
+.analytics-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.analytics-chart {
+  background: #ffffff;
+  border: 1px solid #e4e9df;
+  border-radius: 14px;
+  padding: 23px;
+  min-width: 0;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(35, 55, 39, 0.035);
+}
+
+.analytics-chart h3 {
+  color: #26372b;
+  margin: 0 0 18px;
+  font-size: 16px;
+}
+
+.chart-container {
+  width: 100%;
+  height: 280px;
+  min-width: 0;
+}
+
+.analytics-wide {
+  grid-column: 1 / -1;
+}
+
+.analytics-footnote {
+  margin-top: 16px;
+}
+
+/* RECHARTS LEGEND AND AXES */
+
+.recharts-legend-item-text {
+  color: #465744 !important;
+}
+
+.recharts-cartesian-axis-tick-value {
+  fill: #788474 !important;
+}
+
+.recharts-cartesian-grid line {
+  stroke: #e7ece2 !important;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+  .analytics-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .analytics-charts {
+    grid-template-columns: 1fr;
+  }
+
+  .analytics-wide {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .issue-card {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .timeline-step {
+    font-size: 10px;
+  }
+}
+
+/* Prevent complaint card horizontal overflow */
+
+.issue-list,
+.authority-item {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.authority-item {
+  overflow: hidden;
+}
+
+.authority-item .issue-card {
+  width: 100%;
+  min-width: 0;
+}
+
+.authority-item .issue-card > .status-badge {
+  flex-shrink: 0;
+}
+
+.tracking-id {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.tracking-id strong {
+  overflow-wrap: anywhere;
+}
+
+.authority-location {
+  width: auto;
+  min-width: 0;
+}
+
