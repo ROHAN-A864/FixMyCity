@@ -42,7 +42,21 @@ export function t(language, text) { return language === "hi" && typeof text === 
 export function applyTranslations(root, language) {
   if (!root) return;
   const dict = language === "hi" ? hi : Object.fromEntries(Object.entries(hi).map(([en, hindi]) => [hindi, en]));
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  // CityIssueMap has its own React-based bilingual dictionary.
+  // Exclude it from this DOM text pass to prevent double translation
+  // and stale Hindi/English text when the language changes.
+  const walker = document.createTreeWalker(
+    root,
+    NodeFilter.SHOW_TEXT,
+    {
+      acceptNode(node) {
+        if (node.parentElement?.closest(".city-map-page")) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      },
+    }
+  );
   const nodes = [];
   while (walker.nextNode()) nodes.push(walker.currentNode);
   nodes.forEach((node) => {
@@ -52,7 +66,10 @@ export function applyTranslations(root, language) {
     const translated = dict[trimmed];
     node.nodeValue = raw.replace(trimmed, translated);
   });
-  root.querySelectorAll("input[placeholder],textarea[placeholder],[aria-label],[title]").forEach((el) => {
+  root.querySelectorAll(
+    "input[placeholder],textarea[placeholder],[aria-label],[title]"
+  ).forEach((el) => {
+    if (el.closest(".city-map-page")) return;
     ["placeholder", "aria-label", "title"].forEach((attr) => {
       const value = el.getAttribute(attr);
       if (value && dict[value]) el.setAttribute(attr, dict[value]);

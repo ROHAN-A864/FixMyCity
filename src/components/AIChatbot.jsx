@@ -40,7 +40,10 @@ function AIChatbot({ role, activePage, issues = [], notifications = [], language
     setIsLoading(true);
 
     try {
-      const response = await fetch("http://localhost:5000/api/ai/chat", {
+      const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "https://fixmycity-wq16.onrender.com";
+
+const response = await fetch(`${API_BASE_URL}/api/ai/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

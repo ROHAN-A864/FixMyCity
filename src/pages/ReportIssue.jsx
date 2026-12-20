@@ -183,7 +183,7 @@ function ReportIssue({ onSubmit, language = "en" }) {
     setAiAnalysis(null);
 
     try {
-      const response = await fetch("http://localhost:5000/api/ai/voice-complaint", {
+      const response = await fetch("https://fixmycity-wq16.onrender.com/api/ai/voice-complaint", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -285,7 +285,7 @@ function ReportIssue({ onSubmit, language = "en" }) {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/ai/analyze-photo",
+        "https://fixmycity-wq16.onrender.com/api/ai/analyze-photo",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -430,7 +430,7 @@ function ReportIssue({ onSubmit, language = "en" }) {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/ai/analyze-complaint",
+        "https://fixmycity-wq16.onrender.com/api/ai/analyze-complaint",
         {
           method: "POST",
           headers: {

@@ -87,7 +87,7 @@ function App() {
     if (!targetRole || !["citizen", "authority"].includes(targetRole)) return;
     try {
       const response = await fetch(
-        `http://localhost:5000/api/notifications?role=${targetRole}`
+        `https://fixmycity-wq16.onrender.com/api/notifications?role=${targetRole}`
       );
       if (!response.ok) throw new Error("Could not load notifications");
       const data = await response.json();
@@ -99,7 +99,7 @@ function App() {
 
   const createNotification = async (notification) => {
     try {
-      const response = await fetch("http://localhost:5000/api/notifications", {
+      const response = await fetch("https://fixmycity-wq16.onrender.com/api/notifications", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(notification),
@@ -119,7 +119,7 @@ function App() {
   const markNotificationRead = async (id) => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/notifications/${id}/read`,
+        `https://fixmycity-wq16.onrender.com/api/notifications/${id}/read`,
         { method: "PUT" }
       );
       if (!response.ok) throw new Error("Could not mark notification as read");
@@ -133,7 +133,7 @@ function App() {
 
   const markAllNotificationsRead = async () => {
     try {
-      const response = await fetch("http://localhost:5000/api/notifications/read-all", {
+      const response = await fetch("https://fixmycity-wq16.onrender.com/api/notifications/read-all", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ role }),
@@ -159,7 +159,7 @@ function App() {
 
     const initializeDatabase = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/complaints");
+        const response = await fetch("https://fixmycity-wq16.onrender.com/api/complaints");
 
         if (!response.ok) {
           throw new Error(`Database fetch failed: ${response.status}`);
@@ -204,7 +204,7 @@ function App() {
           }
 
           const saveResponse = await fetch(
-            "http://localhost:5000/api/complaints",
+            "https://fixmycity-wq16.onrender.com/api/complaints",
             {
               method: "POST",
               headers: { "Content-Type": "application/json" },
@@ -249,7 +249,7 @@ function App() {
     const syncComplaintsToDatabase = async () => {
       for (const issue of issues) {
         const response = await fetch(
-          "http://localhost:5000/api/complaints",
+          "https://fixmycity-wq16.onrender.com/api/complaints",
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -274,7 +274,7 @@ const addIssue = async (issue) => {
 
   try {
     const response = await fetch(
-      "http://localhost:5000/api/ai/assign-officer",
+      "https://fixmycity-wq16.onrender.com/api/ai/assign-officer",
       {
         method: "POST",
         headers: {
@@ -439,7 +439,7 @@ const assignUnassignedIssues = async () => {
   for (const issue of unassigned) {
     try {
       const response = await fetch(
-        "http://localhost:5000/api/ai/assign-officer",
+        "https://fixmycity-wq16.onrender.com/api/ai/assign-officer",
         {
           method: "POST",
           headers: {
