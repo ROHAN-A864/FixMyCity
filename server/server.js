@@ -143,7 +143,7 @@ function normalizeLabel(value) {
     .trim()
     .toLowerCase()
     .replace(/[_-]+/g, " ")
-    .replace(/\\s+/g, " ");
+    .replace(/\s+/g, " ");
 }
 
 function getComplaintUrgency(item) {
@@ -494,18 +494,18 @@ This language setting overrides the language of the user's message and chat hist
     }
 
     const asksForCount =
-      /\\b(how many|count|number|total|kitne|kitni|kitna|kul|कितने|कितनी|कितना|कुल)\\b/.test(normalizedMessage);
+      /\b(how many|count|number|total|kitne|kitni|kitna|kul|कितने|कितनी|कितना|कुल)\b/.test(normalizedMessage);
     const asksAboutComplaints =
-      /\\b(complaint|complaints|report|reports|issue|issues|shikayat|shikayatein|शिकायत|शिकायतें)\\b/.test(normalizedMessage);
+      /\b(complaint|complaints|report|reports|issue|issues|shikayat|shikayatein|शिकायत|शिकायतें)\b/.test(normalizedMessage);
 
     if (isAuthority && asksForCount && asksAboutComplaints) {
-      const urgencyMatch = normalizedMessage.match(/\\b(critical|high|medium|low)\\b/);
+      const urgencyMatch = normalizedMessage.match(/\b(critical|high|medium|low)\b/);
       const statusMatchers = [
-        { pattern: /\\b(pending|awaiting)\\b|लंबित/, key: "pending", label: "Pending" },
-        { pattern: /\\b(in progress|inprogress|ongoing)\\b|प्रगति में/, key: "inProgress", label: "In Progress" },
-        { pattern: /\\b(resolved|completed|closed)\\b|हल|निस्तारित/, key: "resolved", label: "Resolved" },
-        { pattern: /\\b(reopened)\\b|फिर से खोली/, key: "reopened", label: "Reopened" },
-        { pattern: /\\b(unassigned|not assigned)\\b|बिना आवंटित/, key: "unassigned", label: "Unassigned" },
+        { pattern: /\b(pending|awaiting)\b|लंबित/, key: "pending", label: "Pending" },
+        { pattern: /\b(in progress|inprogress|ongoing)\b|प्रगति में/, key: "inProgress", label: "In Progress" },
+        { pattern: /\b(resolved|completed|closed)\b|हल|निस्तारित/, key: "resolved", label: "Resolved" },
+        { pattern: /\b(reopened)\b|फिर से खोली/, key: "reopened", label: "Reopened" },
+        { pattern: /\b(unassigned|not assigned)\b|बिना आवंटित/, key: "unassigned", label: "Unassigned" },
       ];
       const statusMatch = statusMatchers.find((entry) => entry.pattern.test(normalizedMessage));
 
@@ -525,7 +525,7 @@ This language setting overrides the language of the user's message and chat hist
         reply = language === "hi"
           ? `डेटाबेस में अभी **${count} ${statusMatch.label} शिकायतें** हैं।`
           : `There are currently **${count} ${statusMatch.label.toLowerCase()} complaints** in the FixMyCity database.`;
-      } else if (/\\b(by urgency|urgency wise|priority wise|all urgency|each urgency)\\b|प्राथमिकता के अनुसार/.test(normalizedMessage)) {
+      } else if (/\b(by urgency|urgency wise|priority wise|all urgency|each urgency)\b|प्राथमिकता के अनुसार/.test(normalizedMessage)) {
         reply = language === "hi"
           ? `**शिकायतों की प्राथमिकता के अनुसार संख्या:**\\n- Critical: ${databaseSummary.critical}\\n- High: ${databaseSummary.high}\\n- Medium: ${databaseSummary.medium}\\n- Low: ${databaseSummary.low}\\n- **कुल: ${databaseSummary.total}**`
           : `**Complaints by urgency:**\\n- Critical: ${databaseSummary.critical}\\n- High: ${databaseSummary.high}\\n- Medium: ${databaseSummary.medium}\\n- Low: ${databaseSummary.low}\\n- **Total: ${databaseSummary.total}**`;
