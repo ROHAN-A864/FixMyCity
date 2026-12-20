@@ -1,0 +1,119 @@
+
+/* FixMyCity responsive layout overrides. Loaded after the existing styles. */
+html, body, #root { width: 100%; min-width: 320px; }
+body { overflow-x: hidden; }
+.app-layout, .main-content, .sidebar, .topbar, main, section, article { min-width: 0; }
+.main-content { width: calc(100% - 285px); }
+img, svg, canvas, video { max-width: 100%; }
+button, input, select, textarea { max-width: 100%; }
+table { max-width: 100%; }
+*:focus-visible { scroll-margin: 90px; }
+
+@media (max-width: 900px) {
+  .main-content { width: calc(100% - 245px); padding-left: 20px; padding-right: 20px; }
+  .stats, .analytics-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .analytics-charts { grid-template-columns: minmax(0, 1fr); }
+  .analytics-wide { grid-column: auto; }
+}
+
+@media (max-width: 700px) {
+  .app-layout { display: flex; flex-direction: column; min-height: 100vh; }
+  .sidebar {
+    position: relative; inset: auto; width: 100%; height: auto; min-height: 0;
+    max-height: none; padding: 12px 14px 10px; overflow: visible;
+    box-shadow: 0 3px 16px rgba(18,61,43,.08);
+  }
+  .brand { margin: 0 0 12px; padding: 0 2px; gap: 10px; }
+  .brand-icon { width: 40px; height: 40px; border-radius: 12px; font-size: 21px; }
+  .brand-content h2 { font-size: 18px; }
+  .sidebar-section { gap: 4px; margin: 0 0 9px; padding: 0 2px; }
+  .sidebar-label { font-size: 9px; }
+  .sidebar-role { font-size: 9px; }
+  .sidebar-menu {
+    display: flex; gap: 8px; overflow-x: auto; overflow-y: hidden;
+    padding: 2px 1px 8px; margin: 0; scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sidebar-menu .nav-item {
+    flex: 0 0 auto; width: auto; min-width: max-content; min-height: 42px;
+    padding: 9px 12px; gap: 7px; font-size: 12px; white-space: nowrap;
+  }
+  .nav-icon { width: auto; font-size: 16px; }
+  .nav-indicator { display: none; }
+  .sidebar-footer { margin: 4px 0 0; padding: 0; display: flex; align-items: center; gap: 8px; }
+  .sidebar-status { margin: 0; padding: 7px 9px; font-size: 10px; flex: 1; }
+  .sidebar-bottom { display: none; }
+  .logout-button { width: auto; min-height: 34px; margin: 0; padding: 6px 10px; font-size: 11px; }
+  .main-content { width: 100%; min-width: 0; padding: 0 15px 90px; }
+  .topbar {
+    min-height: 68px; height: auto; padding: 12px 0; margin-bottom: 18px;
+    gap: 10px; align-items: center; flex-wrap: wrap;
+  }
+  .topbar h2 { font-size: 18px; line-height: 1.25; overflow-wrap: anywhere; }
+  .topbar-eyebrow { font-size: 8px; letter-spacing: 1.2px; }
+  .prototype-badge { padding: 7px 10px; font-size: 9px; white-space: nowrap; }
+  .portal-selection { min-height: 100svh; padding: 16px; }
+  .portal-box { max-width: 100%; padding: 25px 18px; }
+  .welcome { padding: 22px 18px; }
+  .welcome h1 { font-size: clamp(23px, 6vw, 28px); }
+  .stats, .analytics-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .stat-card, .analytics-card { padding: 14px; min-width: 0; }
+  .stat-card strong, .analytics-card strong { font-size: 24px; }
+  .analytics-chart { padding: 14px; }
+  .chart-container { height: 240px; }
+  .issue-card { min-width: 0; flex-wrap: wrap; }
+  .tracking-page, .city-map-page { padding: 18px 0 35px; }
+  .tracking-heading h2, .city-map-heading h2 { font-size: 23px; }
+  .tracking-search, .tracking-result, .city-map-card { padding: 15px; }
+  .tracking-result-header { flex-direction: column; gap: 10px; }
+  .tracking-details-grid { grid-template-columns: 1fr; gap: 12px; padding: 16px 0; }
+  .tracking-input-row { flex-direction: column; }
+  .tracking-input-row button { width: 100%; }
+  .tracking-steps, .timeline-steps { flex-wrap: wrap; }
+  .map-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .map-summary-card { padding: 12px; min-width: 0; }
+  .map-summary-card strong { font-size: 18px; }
+  .city-map-heading { align-items: flex-start; flex-wrap: wrap; }
+  .map-total { min-width: 100px; padding: 10px 13px; }
+  .city-map-container { height: min(55vh, 380px); min-height: 260px; }
+  .fmc-ai-root { right: 14px; bottom: calc(78px + env(safe-area-inset-bottom)); z-index: 10050; }
+  .fmc-ai-launcher { width: 56px; height: 56px; }
+  .fmc-ai-panel {
+    position: fixed; right: 10px;
+    bottom: calc(145px + env(safe-area-inset-bottom));
+    width: calc(100vw - 20px);
+    max-width: 430px;
+    height: min( min(600px, 68svh), calc(100svh - 175px - env(safe-area-inset-bottom)) );
+    min-height: 300px;
+    border-radius: 17px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content { padding-left: 11px; padding-right: 11px; }
+  .sidebar { padding-left: 11px; padding-right: 11px; }
+  .topbar { align-items: flex-start; }
+  .prototype-badge { margin-left: auto; }
+  .stats, .analytics-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .stat-card, .analytics-card { padding: 11px; border-radius: 11px; }
+  .stat-card-top { gap: 5px; font-size: 10px; }
+  .stat-card strong, .analytics-card strong { font-size: 22px; }
+  .analytics-heading h2 { font-size: 21px; }
+  .issue-card { padding: 12px; gap: 9px; }
+  .issue-icon { width: 36px; height: 36px; font-size: 18px; }
+  .status-badge { font-size: 9px; padding: 6px 8px; }
+  .map-summary { grid-template-columns: 1fr 1fr; }
+  .map-legend { gap: 10px; }
+  .map-legend span { font-size: 10px; }
+  .fmc-ai-root { right: 12px; bottom: calc(74px + env(safe-area-inset-bottom)); }
+  .fmc-ai-panel { right: 8px; width: calc(100vw - 16px); }
+  .fmc-ai-header { min-height: 62px; padding: 10px 12px; }
+  .fmc-ai-messages { padding: 12px 10px; }
+  .fmc-ai-form { padding: 9px; }
+}
+
+/* Tables remain readable without forcing the entire page wider. */
+@media (max-width: 700px) {
+  .main-content table { display: block; width: 100%; overflow-x: auto; white-space: nowrap; }
+  .main-content [class*="table"], .main-content [class*="Table"] { min-width: 0; }
+}
