@@ -147,14 +147,17 @@ function normalizeLabel(value) {
 }
 
 function getComplaintUrgency(item) {
+  // Authority analytics must count the AI-recommended level, not the
+  // urgency selected/reported by the citizen. Keep legacy fields as fallbacks.
   return normalizeLabel(
-    item?.urgency ??
-    item?.recommendedUrgency ??
     item?.aiAnalysis?.recommendedUrgency ??
-    item?.aiAnalysis?.urgency ??
     item?.analysis?.recommendedUrgency ??
-    item?.analysis?.urgency ??
     item?.ai?.recommendedUrgency ??
+    item?.recommendedUrgency ??
+    item?.aiRecommendedUrgency ??
+    item?.aiAnalysis?.urgency ??
+    item?.analysis?.urgency ??
+    item?.urgency ??
     item?.priority
   );
 }
