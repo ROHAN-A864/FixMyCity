@@ -136,6 +136,71 @@ const deleteComplaint = db.prepare(`
   DELETE FROM complaints WHERE id = ?
 `);
 
+// Normalize complaint fields because older and newer frontend records may
+// store AI urgency/status values under different property names.
+function normalizeLabel(value) {
+  return String(value ?? "")
+    .trim()
+    .toLowerCase()
+    .replace(/[_-]+/g, " ")
+    .replace(/\\s+/g, " ");
+}
+
+function getComplaintUrgency(item) {
+  return normalizeLabel(
+    item?.urgency ??
+    item?.recommendedUrgency ??
+    item?.aiAnalysis?.recommendedUrgency ??
+    item?.aiAnalysis?.urgency ??
+    item?.analysis?.recommendedUrgency ??
+    item?.analysis?.urgency ??
+    item?.ai?.recommendedUrgency ??
+    item?.priority
+  );
+}
+
+function getComplaintStatus(item) {
+  return normalizeLabel(item?.status ?? item?.complaintStatus);
+}
+
+function readAllComplaintRecords() {
+  return getAllComplaints.all()
+    .map((row) => {
+      try {
+        return JSON.parse(row.complaint_json);
+      } catch {
+        return null;
+      }
+    })
+    .filter((item) => item && typeof item === "object");
+}
+
+function buildDatabaseComplaintSummary(records) {
+  const urgencyCount = (level) =>
+    records.filter((item) => getComplaintUrgency(item) === normalizeLabel(level)).length;
+  const statusCount = (status) =>
+    records.filter((item) => getComplaintStatus(item) === normalizeLabel(status)).length;
+
+  return {
+    total: records.length,
+    critical: urgencyCount("Critical"),
+    high: urgencyCount("High"),
+    medium: urgencyCount("Medium"),
+    low: urgencyCount("Low"),
+    pending: statusCount("Pending"),
+    inProgress: statusCount("In Progress"),
+    resolved: statusCount("Resolved"),
+    reopened: statusCount("Reopened"),
+    awaitingConfirmation: statusCount("Awaiting Citizen Confirmation"),
+    unassigned: records.filter((item) => {
+      const officer = item?.assignedOfficer;
+      const officerName =
+        typeof officer === "string" ? officer : officer?.name;
+      return !String(officerName ?? "").trim();
+    }).length,
+  };
+}
+
 // ==========================================
 // CITIZEN AI PROMPT
 // ==========================================
@@ -395,38 +460,97 @@ This language setting overrides the language of the user's message and chat hist
       },
     };
 
-    // Exact pending count from SQLite for Authority.
-    const normalizedMessage = message.toLowerCase();
+    // Authority statistics are always calculated from the central SQLite
+    // database, never from a potentially stale frontend snapshot.
+    const normalizedMessage = normalizeLabel(message);
+    const databaseComplaints = isAuthority ? readAllComplaintRecords() : [];
+    const databaseSummary = isAuthority
+      ? buildDatabaseComplaintSummary(databaseComplaints)
+      : null;
+
+    if (isAuthority && databaseSummary) {
+      safeContext.summary = {
+        ...safeContext.summary,
+        ...databaseSummary,
+      };
+      safeContext.recentIssues = databaseComplaints.slice(0, 50).map((item) => ({
+        trackingId: String(item?.trackingId || ""),
+        title: String(item?.title || ""),
+        category: String(item?.category || ""),
+        urgency: getComplaintUrgency(item),
+        status: String(item?.status || ""),
+        createdAt: String(item?.createdAt || ""),
+        description: String(item?.description || "").slice(0, 1000),
+        location:
+          typeof item?.location === "string"
+            ? item.location
+            : item?.location?.address || item?.address || "",
+        assignedDepartment: String(item?.assignedDepartment || ""),
+        assignedOfficer:
+          typeof item?.assignedOfficer === "string"
+            ? item.assignedOfficer
+            : item?.assignedOfficer?.name || "",
+      }));
+    }
+
     const asksForCount =
-      /\b(how many|count|number|kitne|kitni|total)\b/.test(normalizedMessage);
+      /\\b(how many|count|number|total|kitne|kitni|kitna|kul|कितने|कितनी|कितना|कुल)\\b/.test(normalizedMessage);
     const asksAboutComplaints =
-      /\b(complaint|complaints|report|reports|issue|issues)\b/.test(normalizedMessage);
-    const asksPending =
-      /\b(pending|awaiting|not resolved|not completed)\b/.test(normalizedMessage);
+      /\\b(complaint|complaints|report|reports|issue|issues|shikayat|shikayatein|शिकायत|शिकायतें)\\b/.test(normalizedMessage);
 
-    if (isAuthority && asksForCount && asksAboutComplaints && asksPending) {
-      const databaseComplaints = getAllComplaints.all()
-        .map((row) => {
-          try {
-            return JSON.parse(row.complaint_json);
-          } catch {
-            return null;
-          }
-        })
-        .filter(Boolean);
+    if (isAuthority && asksForCount && asksAboutComplaints) {
+      const urgencyMatch = normalizedMessage.match(/\\b(critical|high|medium|low)\\b/);
+      const statusMatchers = [
+        { pattern: /\\b(pending|awaiting)\\b|लंबित/, key: "pending", label: "Pending" },
+        { pattern: /\\b(in progress|inprogress|ongoing)\\b|प्रगति में/, key: "inProgress", label: "In Progress" },
+        { pattern: /\\b(resolved|completed|closed)\\b|हल|निस्तारित/, key: "resolved", label: "Resolved" },
+        { pattern: /\\b(reopened)\\b|फिर से खोली/, key: "reopened", label: "Reopened" },
+        { pattern: /\\b(unassigned|not assigned)\\b|बिना आवंटित/, key: "unassigned", label: "Unassigned" },
+      ];
+      const statusMatch = statusMatchers.find((entry) => entry.pattern.test(normalizedMessage));
 
-      const pendingCount = databaseComplaints.filter(
-        (item) => String(item.status || "").toLowerCase() === "pending"
-      ).length;
+      let reply = "";
+      let metric = "";
 
-      console.log("DIRECT DATABASE PENDING COUNT:", pendingCount);
+      if (urgencyMatch) {
+        const level = urgencyMatch[1];
+        metric = level.toLowerCase();
+        const count = databaseSummary[metric];
+        reply = language === "hi"
+          ? `डेटाबेस में अभी **${level}** प्राथमिकता वाली **${count} शिकायतें** हैं।`
+          : `There are currently **${count} ${level} priority complaints** in the FixMyCity database.`;
+      } else if (statusMatch) {
+        metric = statusMatch.key;
+        const count = databaseSummary[metric];
+        reply = language === "hi"
+          ? `डेटाबेस में अभी **${count} ${statusMatch.label} शिकायतें** हैं।`
+          : `There are currently **${count} ${statusMatch.label.toLowerCase()} complaints** in the FixMyCity database.`;
+      } else if (/\\b(by urgency|urgency wise|priority wise|all urgency|each urgency)\\b|प्राथमिकता के अनुसार/.test(normalizedMessage)) {
+        reply = language === "hi"
+          ? `**शिकायतों की प्राथमिकता के अनुसार संख्या:**\\n- Critical: ${databaseSummary.critical}\\n- High: ${databaseSummary.high}\\n- Medium: ${databaseSummary.medium}\\n- Low: ${databaseSummary.low}\\n- **कुल: ${databaseSummary.total}**`
+          : `**Complaints by urgency:**\\n- Critical: ${databaseSummary.critical}\\n- High: ${databaseSummary.high}\\n- Medium: ${databaseSummary.medium}\\n- Low: ${databaseSummary.low}\\n- **Total: ${databaseSummary.total}**`;
+      } else {
+        reply = language === "hi"
+          ? `FixMyCity डेटाबेस में अभी **${databaseSummary.total} कुल शिकायतें** हैं।\\n- लंबित: ${databaseSummary.pending}\\n- प्रगति में: ${databaseSummary.inProgress}\\n- हल: ${databaseSummary.resolved}\\n- फिर से खोली गई: ${databaseSummary.reopened}`
+          : `There are currently **${databaseSummary.total} total complaints** in the FixMyCity database.\\n- Pending: ${databaseSummary.pending}\\n- In progress: ${databaseSummary.inProgress}\\n- Resolved: ${databaseSummary.resolved}\\n- Reopened: ${databaseSummary.reopened}`;
+      }
+
+      console.log("FIXMYCITY LIVE DATABASE COUNT:", {
+        metric: metric || "summary",
+        total: databaseSummary.total,
+        urgency: {
+          critical: databaseSummary.critical,
+          high: databaseSummary.high,
+          medium: databaseSummary.medium,
+          low: databaseSummary.low,
+        },
+      });
 
       return res.json({
         success: true,
-        reply: language === "hi"
-          ? `FixMyCity डेटाबेस में अभी ${pendingCount} लंबित शिकायतें हैं।`
-          : `There are currently ${pendingCount} pending complaints in the FixMyCity database.`,
+        reply,
         source: "sqlite_database",
+        data: databaseSummary,
       });
     }
 
@@ -466,8 +590,10 @@ CONTEXT USAGE RULES:
    - Do not reveal authority-only assignment details.
    - Help citizens understand reporting and tracking.
 
-4. The snapshot is not a direct live database connection.
-   Describe it as the available dashboard information when appropriate.
+4. For Authority, the CURRENT FIXMYCITY APPLICATION CONTEXT is enriched
+   from the central SQLite database on every request. Its summary and complaint
+   records are the authoritative current database view, not a stale browser snapshot.
+   Never say that you cannot access live complaint records when this context is present.
 
 5. If required information is missing, say so.
    Never invent complaint records, tracking IDs, locations or statistics.

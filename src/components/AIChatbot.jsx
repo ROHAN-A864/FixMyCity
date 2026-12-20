@@ -55,14 +55,26 @@ const response = await fetch(`${API_BASE_URL}/api/ai/chat`, {
           context: (() => {
             const records = Array.isArray(issues) ? issues : [];
 
+            const normalize = (value) =>
+              String(value ?? "").trim().toLowerCase().replace(/[_-]+/g, " ");
+
+            const getUrgency = (item) =>
+              normalize(
+                item?.urgency ??
+                item?.recommendedUrgency ??
+                item?.aiAnalysis?.recommendedUrgency ??
+                item?.aiAnalysis?.urgency ??
+                item?.analysis?.recommendedUrgency ??
+                item?.analysis?.urgency ??
+                item?.ai?.recommendedUrgency ??
+                item?.priority
+              );
+
             const countStatus = (status) =>
-              records.filter((item) => item?.status === status).length;
+              records.filter((item) => normalize(item?.status ?? item?.complaintStatus) === normalize(status)).length;
 
             const countUrgency = (urgency) =>
-              records.filter(
-                (item) =>
-                  (item?.urgency || item?.recommendedUrgency) === urgency
-              ).length;
+              records.filter((item) => getUrgency(item) === normalize(urgency)).length;
 
             const byCategory = records.reduce((counts, item) => {
               const category = item?.category || "Uncategorised";
@@ -93,7 +105,7 @@ const response = await fetch(`${API_BASE_URL}/api/ai/chat`, {
                 trackingId: item?.trackingId,
                 title: item?.title,
                 category: item?.category,
-                urgency: item?.urgency || item?.recommendedUrgency,
+                urgency: getUrgency(item),
                 status: item?.status,
                 createdAt: item?.createdAt,
 
