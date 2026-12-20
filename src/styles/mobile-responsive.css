@@ -1,0 +1,89 @@
+/* FixMyCity mobile layout: desktop styles remain unchanged. */
+.mobile-menu-toggle,
+.mobile-sidebar-backdrop { display: none; }
+
+@media (max-width: 700px) {
+  html, body, #root { width: 100%; min-width: 320px; overflow-x: hidden; }
+  .app-layout { display: block; width: 100%; min-height: 100dvh; overflow-x: clip; }
+  .main-content { width: 100%; max-width: 100%; min-width: 0; margin: 0; padding: 0 14px 90px; }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
+    position: fixed;
+    z-index: 12002;
+    top: max(12px, env(safe-area-inset-top));
+    left: 12px;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(184,233,134,.25);
+    border-radius: 12px;
+    background: #123d2b;
+    color: #fff;
+    box-shadow: 0 5px 18px rgba(0,0,0,.18);
+    font-size: 23px;
+    line-height: 1;
+  }
+  .mobile-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 11998;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: rgba(8,20,14,.48);
+  }
+  .sidebar {
+    position: fixed !important;
+    z-index: 12000;
+    inset: 0 auto 0 0;
+    width: min(300px, 84vw) !important;
+    max-width: 84vw;
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    padding: 76px 17px 22px !important;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transform: translateX(-105%);
+    transition: transform .25s ease;
+    box-shadow: 12px 0 35px rgba(0,0,0,.2);
+  }
+  .sidebar.mobile-open { transform: translateX(0); }
+  .brand { margin-bottom: 30px !important; }
+  .sidebar-menu { display: grid !important; grid-template-columns: 1fr !important; gap: 8px; }
+  .sidebar-footer { margin-top: auto !important; }
+
+  .topbar {
+    min-height: 76px !important;
+    padding: 10px 0 10px 54px;
+    margin: 0 0 18px !important;
+    gap: 8px;
+  }
+  .topbar h2 { font-size: clamp(17px, 5vw, 21px) !important; }
+  .topbar-eyebrow { font-size: 9px; }
+  .prototype-badge { padding: 8px 10px; font-size: 10px; white-space: nowrap; }
+
+  .dashboard-grid, .stats-grid, .stat-grid, .analytics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .dashboard-content, .dashboard-container, .page-content, .content-grid {
+    width: 100%; max-width: 100%; min-width: 0;
+  }
+  .main-content > *, .main-content section, .main-content article { min-width: 0; }
+  .main-content img, .main-content svg { max-width: 100%; }
+  .main-content table { display: block; width: 100%; max-width: 100%; overflow-x: auto; }
+  .main-content input, .main-content select, .main-content textarea { max-width: 100%; }
+  .fmc-ai-root { right: 14px !important; bottom: max(82px, calc(env(safe-area-inset-bottom) + 76px)) !important; z-index: 13000 !important; }
+  .fmc-ai-panel { max-height: calc(100dvh - 150px) !important; }
+}
+
+@media (max-width: 480px) {
+  .main-content { padding-left: 12px; padding-right: 12px; }
+  .dashboard-grid, .stats-grid, .stat-grid, .analytics-grid { grid-template-columns: 1fr !important; }
+  .topbar { align-items: center; }
+  .prototype-badge { max-width: 112px; overflow: hidden; text-overflow: ellipsis; }
+  .fmc-ai-panel { right: 0 !important; width: calc(100vw - 24px) !important; }
+}

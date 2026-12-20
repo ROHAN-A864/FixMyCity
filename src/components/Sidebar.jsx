@@ -1,7 +1,9 @@
 
+import { useState } from "react";
 import { t } from "../i18n";
 
 function Sidebar({ activePage, setActivePage, role, onLogout, unreadNotifications = 0, language = "en" }) {
+  const [mobileOpen, setMobileOpen] = useState(false);
   const menuItems =
     role === "citizen"
       ? [
@@ -18,8 +20,31 @@ function Sidebar({ activePage, setActivePage, role, onLogout, unreadNotification
           { id: "notifications", icon: "♧", label: "Notifications" },
         ];
 
+  const navigate = (page) => {
+    setActivePage(page);
+    setMobileOpen(false);
+  };
+
   return (
-    <aside className="sidebar">
+    <>
+      <button
+        type="button"
+        className="mobile-menu-toggle"
+        onClick={() => setMobileOpen((open) => !open)}
+        aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={mobileOpen}
+      >
+        {mobileOpen ? "×" : "☰"}
+      </button>
+      {mobileOpen && (
+        <button
+          type="button"
+          className="mobile-sidebar-backdrop"
+          aria-label="Close navigation menu"
+          onClick={() => setMobileOpen(false)}
+        />
+      )}
+      <aside className={`sidebar${mobileOpen ? " mobile-open" : ""}`}>
       {/* BRAND */}
       <div className="brand">
         <div className="brand-icon">F</div>
@@ -47,7 +72,7 @@ function Sidebar({ activePage, setActivePage, role, onLogout, unreadNotification
             className={`nav-item ${
               activePage === item.id ? "active" : ""
             }`}
-            onClick={() => setActivePage(item.id)}
+            onClick={() => navigate(item.id)}
             aria-current={activePage === item.id ? "page" : undefined}
           >
             <span className="nav-icon">{item.icon}</span>
@@ -98,13 +123,14 @@ function Sidebar({ activePage, setActivePage, role, onLogout, unreadNotification
         <button
           type="button"
           className="nav-item logout-button"
-          onClick={onLogout}
+          onClick={() => { setMobileOpen(false); onLogout(); }}
         >
           <span className="nav-icon">↪</span>
           <span className="nav-text">{t(language, "Logout")}</span>
         </button>
       </div>
-    </aside>
+      </aside>
+    </>
   );
 }
 
