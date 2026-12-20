@@ -15,7 +15,6 @@ import SmartCityCommandCenter from "./pages/SmartCityCommandCenter";
 import AIChatbot from "./components/AIChatbot";
 import NotificationCenter from "./pages/NotificationCenter";
 import { t, applyTranslations } from "./i18n";
-import "./styles/mobile-responsive.css";
 
 
 function App() {
