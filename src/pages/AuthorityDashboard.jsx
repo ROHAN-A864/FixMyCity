@@ -256,6 +256,7 @@ function AuthorityDashboard({
 
       {/* AI-ASSISTED DECISION SUPPORT */}
       <section
+        className="authority-panel"
         style={{
           margin: "26px 0",
           padding: "22px",
@@ -292,7 +293,7 @@ function AuthorityDashboard({
             <p style={{ color: "#64748b", fontSize: "12px" }}>Areas with the largest open-complaint burden</p>
             {areaRiskData.length ? areaRiskData.map((area) => (
               <div key={area.name} style={{ borderTop: "1px solid #edf0ed", padding: "10px 0" }}>
-                <div style={{ display: "flex", justifyContent: "space-between", gap: "8px" }}>
+                <div className="split-row" style={{ display: "flex", justifyContent: "space-between", gap: "8px" }}>
                   <strong style={{ fontSize: "12px" }}>{area.name}</strong>
                   <strong>{area.total}</strong>
                 </div>
@@ -309,7 +310,7 @@ function AuthorityDashboard({
             <p style={{ color: "#64748b", fontSize: "12px" }}>Open complaints grouped by responsible department</p>
             {departmentWorkload.length ? departmentWorkload.map((department) => (
               <div key={department.name} style={{ borderTop: "1px solid #edf0ed", padding: "11px 0" }}>
-                <div style={{ display: "flex", justifyContent: "space-between", gap: "8px" }}>
+                <div className="split-row" style={{ display: "flex", justifyContent: "space-between", gap: "8px" }}>
                   <strong style={{ fontSize: "12px" }}>{department.name}</strong>
                   <strong>{department.total}</strong>
                 </div>
@@ -363,6 +364,7 @@ function AuthorityDashboard({
         </>
       ) : (
         <section
+          className="authority-panel"
           style={{
             margin: "26px 0",
             padding: "22px",
@@ -420,7 +422,7 @@ function AuthorityDashboard({
           <div style={{ background: "#fff", border: "1px solid #e5eae6", borderRadius: "12px", padding: "16px" }}>
             <h3 style={{ margin: "0 0 12px" }}>Officer Assignment Summary</h3>
             {officerWorkload.length ? officerWorkload.map((officer) => (
-              <div key={officer.name} style={{ display: "grid", gridTemplateColumns: "minmax(130px, 1.3fr) repeat(3, minmax(65px, .6fr))", gap: "10px", alignItems: "center", borderTop: "1px solid #edf0ed", padding: "12px 0" }}>
+              <div key={officer.name} style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "10px", alignItems: "center", borderTop: "1px solid #edf0ed", padding: "12px 0" }}>
                 <strong style={{ fontSize: "13px" }}>{officer.name}</strong>
                 <span style={{ color: "#64748b", fontSize: "12px" }}>Open: <strong style={{ color: "#173f32" }}>{officer.open}</strong></span>
                 <span style={{ color: "#64748b", fontSize: "12px" }}>Resolved: <strong style={{ color: "#159568" }}>{officer.resolved}</strong></span>

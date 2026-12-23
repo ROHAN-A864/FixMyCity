@@ -147,7 +147,7 @@ function SmartCityCommandCenter({ issues = [] }) {
         <Metric label="Resolved" value={stats.resolved} note={`${stats.resolutionRate}% of all complaints`} tone="green" />
       </section>
 
-      <section style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.15fr) minmax(280px, .85fr)", gap: 18, marginBottom: 20 }}>
+      <section className="cc-split">
         <div style={cardStyle}>
           <h3 style={{ margin: "0 0 5px" }}>Priority watchlist</h3>
           <p style={{ color: COLORS.muted, fontSize: 13, margin: "0 0 16px" }}>Critical and high-urgency reports requiring attention.</p>
@@ -191,7 +191,7 @@ function SmartCityCommandCenter({ issues = [] }) {
         </div>
       </section>
 
-      <section style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(260px, .8fr)", gap: 18, marginBottom: 20 }}>
+      <section className="cc-split cc-split-b">
         <div style={cardStyle}>
           <h3 style={{ margin: "0 0 5px" }}>Area intelligence</h3>
           <p style={{ color: COLORS.muted, fontSize: 13, margin: "0 0 12px" }}>Localities ranked by complaint volume. This is derived from the location text citizens submitted.</p>
@@ -203,7 +203,7 @@ function SmartCityCommandCenter({ issues = [] }) {
                   <strong style={{ fontSize: 13 }}>{area.name}</strong>
                   <div style={{ color: COLORS.muted, fontSize: 11, marginTop: 3 }}>{area.open} not finally resolved · {area.total} total</div>
                 </div>
-                <strong>{area.total}</strong>
+                <strong style={{ flexShrink: 0 }}>{area.total}</strong>
               </div>
               <div style={{ height: 6, background: "#edf1ee", borderRadius: 20, margin: "10px 0 7px", overflow: "hidden" }}>
                 <div style={{ height: "100%", width: `${(area.total / Math.max(1, areaData[0].total)) * 100}%`, background: COLORS.green }} />

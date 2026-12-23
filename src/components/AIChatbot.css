@@ -45,8 +45,8 @@
   right: 0;
   bottom: 78px;
   width: min(380px, calc(100vw - 32px));
-  height: min(560px, calc(100vh - 130px));
-  min-height: 360px;
+  height: min(560px, calc(100dvh - 118px));
+  min-height: 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -290,13 +290,11 @@
   font-size: 9px;
 }
 
-@media (max-width: 520px) {
-  .fmc-ai-root { right: 14px; bottom: 14px; }
-  .fmc-ai-panel {
-    position: fixed;
-    right: 10px;
-    bottom: 86px;
-    width: calc(100vw - 20px);
-    height: min(560px, calc(100vh - 110px));
-  }
+@media (max-width: 700px) {
+  .fmc-ai-root { right: max(12px, env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); }
+  .fmc-ai-launcher { width: 54px; height: 54px; }
+  .fmc-ai-panel { position: fixed; left: 8px; right: 8px; width: auto; bottom: calc(80px + env(safe-area-inset-bottom)); height: min(600px, calc(100dvh - 92px - env(safe-area-inset-bottom))); }
+}
+@media (max-height: 520px) {
+  .fmc-ai-root { bottom: 16px; }
 }
