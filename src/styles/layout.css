@@ -240,7 +240,7 @@
 .main-content {
   flex: 1;
   min-width: 0;
-  padding: 0 42px 96px;
+  padding: 0 42px 150px;
   background: #f7f9f6;
   color: #183629;
 }
@@ -295,7 +295,7 @@
 
 @media (max-width: 900px) {
   .sidebar { width: 245px; padding: 25px 15px; }
-  .main-content { padding: 0 24px 96px; }
+  .main-content { padding: 0 24px 150px; }
 }
 
 @media (max-width: 700px) {
@@ -324,7 +324,7 @@
   .brand { margin-bottom: 26px; }
   .sidebar-menu { gap: 7px; }
   .sidebar-footer { padding-top: 16px; }
-  .main-content { padding: 66px 14px calc(86px + env(safe-area-inset-bottom)); }
+  .main-content { padding: 66px 14px calc(150px + env(safe-area-inset-bottom)); }
   .topbar { min-height: 0; margin-bottom: 22px; padding-bottom: 15px; align-items: flex-start; gap: 10px; }
   .topbar h2 { font-size: clamp(18px, 5vw, 22px); line-height: 1.25; }
   .topbar-eyebrow { font-size: 9px; letter-spacing: 1.2px; }

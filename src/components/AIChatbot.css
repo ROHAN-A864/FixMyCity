@@ -1,7 +1,7 @@
 .fmc-ai-root {
   position: fixed;
   right: 26px;
-  bottom: 24px;
+  bottom: 82px;
   z-index: 9999;
   font-family: inherit;
 }
@@ -45,7 +45,7 @@
   right: 0;
   bottom: 78px;
   width: min(380px, calc(100vw - 32px));
-  height: min(560px, calc(100dvh - 118px));
+  height: min(560px, calc(100dvh - 176px));
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -291,10 +291,10 @@
 }
 
 @media (max-width: 700px) {
-  .fmc-ai-root { right: max(12px, env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); }
+  .fmc-ai-root { right: max(12px, env(safe-area-inset-right)); bottom: calc(82px + env(safe-area-inset-bottom)); }
   .fmc-ai-launcher { width: 54px; height: 54px; }
-  .fmc-ai-panel { position: fixed; left: 8px; right: 8px; width: auto; bottom: calc(80px + env(safe-area-inset-bottom)); height: min(600px, calc(100dvh - 92px - env(safe-area-inset-bottom))); }
+  .fmc-ai-panel { position: fixed; left: 8px; right: 8px; width: auto; bottom: calc(146px + env(safe-area-inset-bottom)); height: min(600px, calc(100dvh - 158px - env(safe-area-inset-bottom))); }
 }
 @media (max-height: 520px) {
-  .fmc-ai-root { bottom: 16px; }
+  .fmc-ai-root { bottom: 82px; }
 }
