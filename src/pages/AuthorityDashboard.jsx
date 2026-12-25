@@ -2,6 +2,8 @@
 import { useState } from "react";
 import IssueCard from "../components/IssueCard";
 import Analytics from "../components/Analytics";
+import RegisterTools from "../components/RegisterTools";
+import { isOverdue } from "../utils/register";
 
 function AuthorityDashboard({
   issues,
@@ -10,7 +12,9 @@ function AuthorityDashboard({
   assignUnassignedIssues,
   setActivePage,
   showOnlyRegister = false,
+  language,
 }) {
+  const [overdueOnly, setOverdueOnly] = useState(false);
   const [expandedIssueId, setExpandedIssueId] = useState(null);
 
   const officers = [
@@ -440,7 +444,8 @@ function AuthorityDashboard({
 
       {showOnlyRegister && (
       <div className="issue-list">
-        {sortedIssues.map((issue) => {
+        <RegisterTools overdueOnly={overdueOnly} setOverdueOnly={setOverdueOnly} all={issues} shown={overdueOnly ? sortedIssues.filter(isOverdue) : sortedIssues} language={language} />
+        {(overdueOnly ? sortedIssues.filter(isOverdue) : sortedIssues).map((issue) => {
           const ai = issue.aiAnalysis;
 
           const isCritical =

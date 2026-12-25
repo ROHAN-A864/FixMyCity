@@ -1,4 +1,6 @@
 
+import ServerStatus from "./components/ServerStatus";
+import Helplines from "./components/Helplines";
 import { useEffect, useRef, useState } from "react";
 
 import Sidebar from "./components/Sidebar";
@@ -677,6 +679,7 @@ const assignUnassignedIssues = async () => {
   language={language}
 />
 
+      <ServerStatus />
       <main className="main-content">
         <Topbar title={pageTitles[activePage]} language={language} />
 
@@ -733,6 +736,7 @@ const assignUnassignedIssues = async () => {
             language={language}
           />
         )}
+        {role === "citizen" && activePage === "citizen" && <Helplines language={language} />}
       </main>
     </div>
   );

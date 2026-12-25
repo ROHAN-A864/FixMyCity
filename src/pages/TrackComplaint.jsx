@@ -1,7 +1,8 @@
 import { useState } from "react";
 import StatusBadge from "../components/StatusBadge";
+import ComplaintActions from "../components/ComplaintActions";
 
-function TrackComplaint({ issues, confirmIssueResolution }) {
+function TrackComplaint({ issues, confirmIssueResolution, language }) {
   const [trackingId, setTrackingId] = useState("");
   const [searchedIssue, setSearchedIssue] = useState(null);
   const [searched, setSearched] = useState(false);
@@ -92,6 +93,8 @@ function TrackComplaint({ issues, confirmIssueResolution }) {
 
             <StatusBadge status={searchedIssue.status} />
           </div>
+
+          <ComplaintActions key={searchedIssue.trackingId} issue={searchedIssue} language={language} />
 
           <div className="tracking-details-grid">
             <div>
